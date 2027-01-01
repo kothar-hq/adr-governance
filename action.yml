@@ -1,0 +1,27 @@
+name: ADR governance
+description: Checks the Architecture Decision Records under docs/adr against the shared rules. Needs a checkout with fetch-depth 0.
+
+inputs:
+  format:
+    description: "categorized (docs/adr/<category>/<PREFIX>-NNNN-title.md) or numbered (docs/adr/NNNN-title.md)"
+    required: true
+  categories:
+    description: "Categorized format only: folder=PREFIX pairs, separated by commas or line breaks. Empty means the default categories."
+    default: ''
+  ignored-folders:
+    description: Folders under docs/adr that hold no ADRs, separated by commas or line breaks
+    default: templates
+
+runs:
+  using: composite
+  steps:
+    - name: Check the ADRs
+      shell: pwsh
+      env:
+        ADR_FORMAT: ${{ inputs.format }}
+        ADR_CATEGORIES: ${{ inputs.categories }}
+        ADR_IGNORED_FOLDERS: ${{ inputs.ignored-folders }}
+        ADR_MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+      run: |
+        & "$env:GITHUB_ACTION_PATH/scripts/Invoke-AdrAction.ps1"
+        exit $LASTEXITCODE

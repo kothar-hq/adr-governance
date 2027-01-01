@@ -1,0 +1,8 @@
+# For a repository's .pre-commit-config.yaml; README.md shows how. Needs PowerShell 7.4 or later as pwsh.
+- id: adr-governance
+  name: ADR rules
+  description: Checks the Architecture Decision Records under docs/adr
+  entry: scripts/Test-Adr.ps1
+  language: script
+  files: ^docs/adr/
+  pass_filenames: false
