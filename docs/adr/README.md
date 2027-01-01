@@ -13,3 +13,4 @@ ADRs capture significant decisions. They explain why, not just what.
 
 | Category | ID | Title | Status | Date |
 | --- | --- | --- | --- | --- |
+| Platform | [PLT-0001](platform/PLT-0001-shared-adr-rules.md) | Shared ADR rules | Accepted | 2027-01-01 |
