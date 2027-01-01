@@ -1,0 +1,28 @@
+# This repository's own ADRs, checked by the action as it is in the checkout. Other repositories pin a commit instead.
+name: ADR governance
+
+on:
+  pull_request:
+    # edited: a stacked pull request gets the rules for main when its base changes to main
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  adr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./
+        with:
+          format: categorized
+          categories: |
+            operational=OP
+            platform=PLT
